@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="Explore a star's tidal response, locate internal light orbits, and review the sharp interior gravity bound and its Lean proof. An interactive paper by Jan Vorel.">
+  <meta name="citation_title" content="A Sharp Lower Bound on Interior Gravity from a Star's Tidal Deformability">
+  <meta name="citation_author" content="Vorel, Jan">
+  <meta name="citation_publication_date" content="2026/12/26">
+  <meta name="citation_doi" content="10.5281/zenodo.25658866">
+  <meta name="citation_pdf_url" content="https://evolvion.github.io/Tide-and-Gravity/Tide-and-Gravity.pdf">
+  <title>Tide &amp; Gravity · Jan Vorel</title>
+  <link rel="icon" href="guide/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide/styles.css">
+  <script defer src="guide/actions.js"></script>
+  <script defer src="guide/physics.js"></script>
+  <script defer src="guide/diagrams.js"></script>
+  <script defer src="guide/sources.js"></script>
+  <script defer src="guide/proof.js"></script>
+  <script defer src="guide/review.js"></script>
+  <script defer src="guide/app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="paper" viewBox="0 0 24 24"><path d="M5 2.8h9l5.5 5.5V21H5zM14 3v6h5M8.8 12H16m-7.2 4H15"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15L20 12z" fill="currentColor"/></symbol>
+    <symbol id="add" viewBox="0 0 24 24"><path d="M4.6 12h14.8M12 4.6v14.8"/></symbol>
+    <symbol id="subtract" viewBox="0 0 24 24"><path d="M4.6 12h14.8"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="18" cy="6" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6m10 0 5-6-5-6M14 4l-4 16"/></symbol>
+  </svg>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="#star">
+        <svg viewBox="0 0 36 36" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="18" cy="18" r="15"/><ellipse cx="18" cy="18" rx="8" ry="15" transform="rotate(45 18 18)"/>
+          <path d="M7.4 28.6 28.6 7.4"/><circle cx="23.3" cy="12.7" r="3" fill="#b14b23" stroke="none"/>
+        </svg>
+        Tide &amp; Gravity
+      </a>
+      <nav aria-label="Paper guide">
+        <a href="#star">Simulator</a>
+        <a href="#proof">Proof guide</a>
+        <a href="letter.html">Read paper</a>
+        <a href="#review">Lean</a>
+        <a href="Verification.pdf" target="_blank" rel="noopener">Appendix</a>
+      </nav>
+      <div class="utilities">
+        <details class="cite-paper">
+          <summary aria-label="Cite this paper">Cite</summary>
+          <div class="citation-panel">
+            <div class="row"><h2>Cite this paper</h2><button type="button" class="citation-close" aria-label="Close citation" hidden>×</button></div>
+            <p id="citation-text">Vorel, J. (2026). A Sharp Lower Bound on Interior Gravity from a Star’s Tidal Deformability. Zenodo. Preprint. <a href="https://doi.org/10.5281/zenodo.25658866" rel="noopener" target="_blank">https://doi.org/10.5281/zenodo.25658866</a></p>
+            <button type="button" class="outline" data-copy="citation-text" hidden><svg aria-hidden="true"><use href="#copy"/></svg>Copy citation</button>
+            <pre id="citation-bib">@misc{vorel2026gravity,
+  author = {Vorel, Jan},
+  title = {{A Sharp Lower Bound on Interior Gravity from a Star's Tidal Deformability}},
+  year = {2026},
+  month = dec,
+  publisher = {Zenodo},
+  note = {Preprint},
+  doi = {10.5281/zenodo.25658866},
+  url = {https://doi.org/10.5281/zenodo.25658866}
+}</pre>
+            <div class="citation-tools">
+              <button type="button" class="outline" data-copy="citation-bib" hidden><svg aria-hidden="true"><use href="#copy"/></svg>Copy BibTeX</button>
+              <button type="button" class="link" id="save-bib" hidden><svg aria-hidden="true"><use href="#download"/></svg>Download .bib</button>
+            </div>
+          </div>
+        </details>
+        <a class="tg-pdf" href="Tide-and-Gravity.pdf" target="_blank" rel="noopener">Paper PDF</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <noscript><h1>Tide &amp; Gravity</h1><p>Enable JavaScript for the simulator and proof reader. The <a href="Tide-and-Gravity.pdf">Letter</a>, <a href="Verification.pdf">appendix</a> and <a href="lean/TidalGravity.lean">Lean statements</a> can be read separately.</p></noscript>
+    <div id="fault" role="alert" hidden></div>
+    <section id="page-star" aria-labelledby="question" hidden>
+      <div class="intro">
+        <div>
+          <p class="kicker">Jan Vorel <span>26 December 2026</span></p>
+          <h1 id="question">Can light orbit <em>inside a star?</em></h1>
+        </div>
+        <div class="lead">
+          <p>The less a star deforms under a tide, the stronger gravity must be somewhere inside it. The paper proves a sharp lower limit. A small enough response even guarantees a circular orbit for light.</p>
+          <p><a href="letter.html">Read the paper</a> <span>·</span> <a href="#proof">Follow the proof</a></p>
+        </div>
+      </div>
+      <div class="lab">
+        <figure class="sky" id="sky">
+          <div class="sky-header">
+            <h2>Light orbits</h2>
+            <div class="layer" role="group" aria-label="Quantity shown in the cross section">
+              <button type="button" aria-pressed="true" data-layer="lapse">Clock rate</button>
+              <button type="button" aria-pressed="false" data-layer="p">Pressure</button>
+            </div>
+            <button type="button" class="motion" id="motion" aria-label="Pause orbit markers"><svg><use href="#pause"/></svg></button>
+          </div>
+          <div id="slice" aria-hidden="true"><canvas id="star-field"></canvas><svg id="orbits" xmlns="http://www.w3.org/2000/svg"></svg></div>
+          <figcaption class="sky-footer">
+            <div class="colorbar">
+              <span id="color-label">Clock rate relative to the surface</span>
+              <div><span id="color-lo"></span><i></i><span id="color-hi"></span></div>
+            </div>
+            <div class="cross-read" id="cross-read"></div>
+          </figcaption>
+          <span id="star-alt" class="sr"></span>
+        </figure>
+        <div class="instruments">
+          <div class="control-block">
+            <p class="eyebrow">Stellar model</p>
+            <div class="row">
+              <label for="pressure">Central pressure <span class="math">p<sub>c</sub></span></label>
+              <div class="stepper">
+                <button aria-label="Decrease central pressure" id="less"><svg><use href="#subtract"/></svg></button>
+                <output for="pressure" id="pc">2.00</output>
+                <button aria-label="Increase central pressure" id="more"><svg><use href="#add"/></svg></button>
+              </div>
+            </div>
+            <input id="pressure" type="range" min="0.30" max="2.40" step="0.01" value="2" aria-describedby="unit">
+            <div class="scalelabel"><span>0.30</span><span id="unit">in units of ε₀</span><span>2.40</span></div>
+            <div class="presets" role="group" aria-label="Example stars">
+              <button data-pressure="0.6" aria-pressed="false">Low pressure</button>
+              <button data-pressure="1.4" aria-pressed="false">Comparison</button>
+              <button data-pressure="2" aria-pressed="true">Paper star</button>
+            </div>
+          </div>
+          <div class="profile">
+            <div class="row"><h2>Gravity across the star</h2><span class="key"><i></i> Light orbit at <span class="math">g = 1</span></span></div>
+            <div id="profile" class="chart probe" role="slider" aria-label="Probe a radius on the clock slope graph" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"></div>
+          </div>
+          <dl class="stats">
+            <div><dt>Tidal response <span>Λ₂</span></dt><dd id="tide">—</dd></div>
+            <div><dt>Compactness <span>M/R</span></dt><dd id="compact">—</dd></div>
+            <div><dt>Peak slope <span>g<sub>max</sub></span></dt><dd id="peak">—</dd></div>
+          </dl>
+          <div class="verdict">
+            <svg class="orbit-icon"><use href="#orbit"/></svg>
+            <div aria-live="polite" aria-atomic="true" id="finding"></div>
+            <a href="#proof/light" class="go-proof" aria-label="Read the light-orbit proof"><svg><use href="#forward"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="caption"><span>Equatorial section · <i>r</i> / <i>R</i> is the fraction of the surface radius.</span><span>Trace the star or graph to inspect a layer. Use arrow keys on the graph.</span></div>
+      <section class="interpret">
+        <div class="aside-title"><p class="eyebrow"><span class="rule"></span>Read the result</p><h2>What can the <em>tide tell us?</em></h2>
+          <a class="link" href="#proof">Follow the proof <svg><use href="#forward"/></svg></a></div>
+        <div class="steps" id="interpretation"></div>
+      </section>
+      <details class="notes">
+        <summary>The stellar model and its limits</summary>
+        <div class="note-grid">
+          <div><h3>One material law</h3><p>This idealized star has a dense core and a softer outer layer. In units of a reference energy density ε₀, its density is</p>
+          <div class="formula">ε(p) = min(0.0001 + 80p, 1 + 1.01p).</div>
+          <p>Density is continuous at the change of slope. At the surface, matching the tide to vacuum requires a small density correction. Lengths use (4πε₀)<sup>−1/2</sup> with <i>G</i><sub>Newton</sub> = <i>c</i> = 1. No physical mass scale has been chosen.</p></div>
+          <div><h3>Reading the section</h3><p>The colored disk is a section in areal radius. The color shows the local clock rate divided by the surface rate, or pressure divided by central pressure. The fine texture is illustrative. The circles show null geodesics in the ideal metric. Matter could absorb real light.</p>
+          <p>Orbit positions come from the equations. Marker speeds share an arbitrary time scale and preserve the ratio of the two coordinate angular speeds.</p></div>
+          <div><h3>What is checked?</h3><p id="model-status"></p><p>The browser integrates the fluid and raw tidal equations in log radius using fourth-order Runge–Kutta steps. It locates the material boundary, the surface and crossings separately. These are floating-point illustrations.</p>
+          <p><a class="link" href="Verification.pdf#page=10" target="_blank" rel="noopener">Interval calculation · S10 <svg><use href="#out"/></svg></a></p></div>
+        </div>
+        <div class="note-actions"><button class="outline" type="button" id="profile-download"><svg><use href="#download"/></svg>Save radial profile · CSV</button><button class="outline share" type="button"><svg><use href="#copy"/></svg>Copy model link</button></div>
+      </details>
+    </section>
+    <section id="page-proof" aria-label="Proof guide" hidden></section>
+    <section id="page-review" aria-label="Lean review" hidden></section>
+  </main>
+  <footer class="wrap">
+    <div><a href="Tide-and-Gravity.pdf" target="_blank" rel="noopener">A Sharp Lower Bound on Interior Gravity from a Star’s Tidal Deformability</a>
+      <p>Jan Vorel · 26 December 2026 · <a href="https://doi.org/10.5281/zenodo.25658866" rel="noopener" target="_blank">Zenodo 10.5281/zenodo.25658866</a></p></div>
+    <a class="link" href="https://github.com/Evolvion/Tide-and-Gravity" target="_blank" rel="noopener">GitHub repository <svg><use href="#out"/></svg></a>
+    <a class="link" href="#review/reproduce">Reproduce the results <svg><use href="#forward"/></svg></a>
+  </footer>
+</body>
+</html>

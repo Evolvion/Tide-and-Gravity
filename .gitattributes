@@ -1,0 +1,7 @@
+# The snapshot checker compares the exact bytes of each tracked file.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.gz binary
+guide/sources.js linguist-generated=true
+letter.html linguist-generated=true

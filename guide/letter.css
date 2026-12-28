@@ -1,0 +1,199 @@
+/* Continuous reading view. The manuscript and the reviewer’s margin are separate. */
+.reading {scroll-padding-top:72px}
+.reading-wrap{max-width:1220px}
+.readbar {position:sticky;z-index:5;top:0;background:var(--paper);border-bottom:1px solid var(--rule)}
+.readbar .wrap,.note-commands,.note-commands button,.context-nav,.paging,.margin-tools,.byline,.dialog-footer {display:flex;align-items:center}
+.readbar .wrap,.context-nav,.margin-tools{justify-content:space-between}
+.readbar .wrap {gap:16px;min-height:54px}
+.section-choice {position:relative;display:flex;min-width:0;max-width:32%}
+.section-choice select {font-size:14px;color:var(--ink);font-weight:500;appearance:none;border:0;background:none;padding:9px 23px 9px 0;text-overflow:ellipsis;width:100%;max-width:260px}
+.section-choice svg{position:absolute;right:0;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:1.75;pointer-events:none}
+.instruct,.narrow-instruct {font-size:13px;color:var(--soft)}
+.narrow-instruct{display:none}
+.note-commands{gap:22px;flex-shrink:0}
+.note-commands button {gap:7px;min-height:36px;font-size:14px;color:var(--teal);white-space:nowrap}
+.note-commands button:hover{color:#0a3631}
+#note-count {font:12px var(--mono);letter-spacing:-.03em;padding:3px 6px;border-radius:4px;background:var(--mint);color:var(--teal)}
+.progress {position:absolute;bottom:-1px;left:0;right:0;height:2px;pointer-events:none}
+.progress i {display:block;width:100%;height:100%;transform-origin:left center;transform:scaleX(0);background:var(--teal)}
+.journal {display:grid;grid-template-columns:minmax(0,1fr) clamp(291px,26vw,345px);gap:clamp(46px,6.1vw,97px);align-items:start;margin:45px auto 0}
+#letter {min-width:0;margin-left:24px}
+.title-block {margin-bottom:35px}
+#paper-title {font:400 clamp(39px,3.8vw,56px)/1.075 var(--serif);letter-spacing:-.04em;margin:19px 0;text-wrap:pretty}
+.byline {gap:9px 19px;flex-wrap:wrap;font-size:16px}
+.byline a {font-size:14px;color:var(--teal)}
+.passage {position:relative;scroll-margin-block:14px;cursor:text}
+.passage.text {padding:9px 0}
+.passage p {font:normal clamp(18px,1.43vw,21px)/1.68 var(--serif);text-wrap:pretty;color:#1b2929}
+.passage p em:first-child {font-weight:bold;font-style:italic}
+.passage.abstract {margin:0 0 23px;padding:2px 0}
+.abstract p {font-size:clamp(18px,1.51vw,21px);line-height:1.59}
+.abstract h2 {font:12px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal);margin-bottom:9px}
+.passage.section-start:not(.abstract){margin-top:13px}
+.passage .annotate {display:none;align-items:center;justify-content:center;position:absolute;top:10px;left:-42px;min-width:30px;min-height:32px;color:#80958f;border-radius:4px}
+.enhanced .passage .annotate{display:flex}
+.passage.abstract .annotate{top:-5px}
+.annotate svg {width:16px;height:16px;stroke-width:1.55}
+.passage.annotated .annotate{color:var(--rust)}
+.passage.annotated .annotate svg {fill:#f4dbc3;stroke-width:2}
+.passage.selected .annotate {color:var(--teal);background:#dcece3}
+.passage:before {content:"";position:absolute;z-index:-1;inset:1px -13px;border-left:2px solid transparent;border-radius:0 6px 6px 0}
+.passage.abstract:before {inset:-13px -13px}
+.passage.selected:before {background:#ebf2ed;border-color:#22867a}
+.passage .annotate:hover {background:#d6e8df;color:#034d46}
+@media(hover:hover){
+  .enhanced .passage:not(.selected):hover:before{background:#eef1eb;border-color:#bfd2ca}
+  .passage:hover>.annotate{color:var(--teal)}
+}
+.passage .cite,.crossref {color:#066c68;font:500 .78em/1.45 var(--sans);white-space:nowrap}
+.crossref {font-size:.88em}
+.passage .cite a:hover,.crossref:hover {text-decoration:underline}
+.passage math {font-size:1.02em;color:inherit}
+.passage math[display=inline] {white-space:nowrap}
+.equation {display:grid;grid-template-columns:minmax(0,1fr) 37px;align-items:center;gap:4px;cursor:pointer}
+.display {min-width:0;overflow-x:auto;scrollbar-width:thin;padding:19px 3px 20px}
+.equation math {font-size:clamp(18px,1.42vw,21px);width:max-content;margin:auto}
+.equation mtable,.equation mtd {math-style:normal}
+.equation mtable {border-spacing:0 3px}
+#eq-2 math {border:1px solid #769d93;padding:12px 10px}
+.eq-label {font:14px/1.4 var(--mono);color:var(--teal);text-align:right}
+.passage.illustration {margin:23px 0 20px}
+.passage figure {padding:14px 0 12px}
+.passage img {width:100%;max-width:640px;display:block;margin:auto;background:white;border-radius:3px;cursor:pointer}
+.passage figcaption {color:#445652;font:15px/1.58 var(--sans);margin-top:13px}
+.passage figcaption strong {color:var(--ink)}
+.reference-list {margin:37px 0 20px;border-top:1px solid var(--rule);padding:27px 0}
+.reference-list h2 {font-size:34px}
+.reference-list ol {margin:25px 0 0;font:15px/1.6 var(--sans);color:var(--soft);padding:0;list-style:none;counter-reset:ref}
+.reference-list li {position:relative;padding:7px 0 7px 42px;counter-increment:ref}
+.reference-list li:before {position:absolute;top:8px;left:0;font:13px/1.6 var(--mono);color:var(--soft);content:"[" counter(ref) "]"}
+.reference-list a {color:var(--teal)}
+.reference-list li:target {background:var(--mint)}
+.end-credit {border-top:1px solid var(--rule);padding-top:18px;font:14px/1.6 var(--sans);color:var(--soft)}
+.margin {position:sticky;align-self:start;top:78px;background:#fffefa;border:1px solid var(--rule);border-radius:10px;padding:18px 22px 10px;max-height:calc(100dvh - 92px);overflow:auto;scrollbar-width:thin}
+.margin h2 {font:normal 26px/1.17 var(--serif);letter-spacing:-.027em;margin-bottom:12px}
+.context-nav {margin:0 0 11px}
+.paging {gap:3px}
+#passage-location {font:12px/1.4 var(--mono);letter-spacing:.035em;text-transform:uppercase;color:var(--teal)}
+.paging button,.dialog-close {width:31px;height:31px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center}
+.paging .prev svg {transform:rotate(180deg)}
+.paging button:hover,.dialog-close:hover {background:var(--mint)}
+.paging .dismiss {display:none}
+#explain {font-size:15px;line-height:1.55;color:#354849}
+#connections {display:flex;gap:9px 16px;flex-wrap:wrap;margin:15px 0 17px}
+#connections a,.margin-tools .link {font-size:13px;gap:5px}
+.private {border-top:1px solid var(--rule);padding-top:14px}
+.private label {font-size:15px;font-weight:600;letter-spacing:-.01em}
+#note-text {border:1px solid #b9c9bf;font:normal 15px/1.5 var(--sans);border-radius:6px;background:#fff;color:var(--ink);width:100%;display:block;resize:vertical;min-height:78px;max-height:280px;padding:10px;margin:6px 0}
+#note-text::placeholder{color:#6c7974}
+.save-state {font:12px/1.4 var(--sans);color:var(--soft)}
+.margin-tools {margin:19px 0 13px}
+#original {border-top:1px solid var(--rule)}
+#original summary {font-size:13px;padding:10px 0;color:#435c58}
+#original pre {font:12px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:#edf2ed;margin-bottom:9px}
+#notebook {background:var(--paper);color:var(--ink);width:min(94vw,565px);padding:23px 27px 27px;border:1px solid var(--rule);border-radius:14px;max-height:84dvh}
+#notebook::backdrop {background:#0b25275c}
+#notebook h2 {font-size:34px}
+#notebook p {font:14px/1.5 var(--sans);color:var(--soft);margin-top:15px}
+#note-list {border-block:1px solid var(--rule);margin:18px 0;max-height:43vh;overflow-y:auto}
+#note-list p {font:18px/1.5 var(--serif);margin-bottom:15px}
+#note-list button {display:block;width:100%;text-align:left;padding:14px 3px}
+#note-list button+button {border-top:1px solid var(--rule)}
+#note-list button:hover {background:var(--mint)}
+#note-list span:first-child {display:block;color:var(--teal);font-size:14px;font-weight:500;margin-bottom:5px}
+#note-list span:last-child {white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+.dialog-footer {justify-content:flex-end}
+html:not(.enhanced) .readbar{display:none}
+html:not(.enhanced) .journal {display:block;max-width:760px}
+@media(max-width:1150px){
+  .journal {margin-top:33px;gap:41px}
+  #letter{margin-left:20px}
+  .passage .annotate {left:-40px}
+  #paper-title{font-size:39px}
+  .margin {padding:16px 16px 8px}
+  .instruct{font-size:12px}
+}
+@media(max-width:930px){
+  .reading-wrap{max-width:754px}
+  .journal {display:block}
+  #letter {margin-inline:28px 8px}
+  .passage .annotate {left:-38px}
+  .section-choice {max-width:45%}
+  .instruct{display:none}
+  .narrow-instruct{display:block;color:var(--teal);margin-top:15px;font-size:14px;line-height:1.5}
+  .margin {position:static;max-height:none;overflow:visible;margin:12px -8px 18px -11px;padding:17px 18px 8px}
+  .paging .dismiss{display:grid;margin-left:9px}
+  #note-text{font-size:16px}
+  .title-block {margin-bottom:27px}
+}
+@media(max-width:600px){
+  .journal{margin-top:27px}
+  #paper-title {font-size:clamp(31px,7vw,39px);line-height:1.09;margin:13px 0}
+  .title-block {margin-left:-17px}
+  .byline{gap:4px 12px;font-size:15px}.byline a{font-size:13px}
+  .narrow-instruct{font-size:13px;margin-top:12px}
+  #letter{margin-inline:17px 0}
+  .passage .annotate{left:-33px;min-width:27px}
+  .passage:before{inset:0 -6px 0 -7px}
+  .passage.abstract:before {inset:-10px -6px -9px -7px}
+  .passage p,.passage.abstract p {font-size:18px;line-height:1.59;overflow-wrap:break-word}
+  .passage figcaption {font-size:14px}
+  .note-commands{gap:10px}.note-commands button{font-size:13px;gap:4px}
+  .readbar .wrap {gap:8px;min-height:49px}.section-choice{flex:1;max-width:52%}
+  .section-choice select{font-size:13px}
+  .equation {grid-template-columns:minmax(0,1fr) 32px}.eq-label{font-size:12px}
+  .equation math{font-size:16px}.equation .display{padding:16px 0}
+  .reference-list{margin-left:-17px}
+}
+@media screen and (max-width:455px) {
+  /* Put the number below long equations so the formula keeps its full width. */
+  .equation {display:block}
+  .equation .display {padding:18px 0 4px;container-type:inline-size}
+  .eq-label {display:block;line-height:1.3;padding:0 2px 6px}
+  .equation mspace[width="2.0em"],.equation mspace[width="1.0em"]{width:.42em}
+  .equation math {font-size:clamp(14px,5cqw,16px)}
+  #eq-18 math {font-size:clamp(13px,4.8cqw,16px)}
+}
+@media(max-width:410px){
+  .note-commands .export svg{display:none}
+  .note-commands{gap:8px}
+}
+@media print{
+  .readbar,.margin,.annotate,.narrow-instruct,.end-credit,footer,#notebook{display:none!important}
+  #letter{margin:0}.journal{display:block;margin:0}
+  .passage:before{content:none}
+  .passage p,.passage.abstract p{font-size:12pt}.equation math{font-size:11pt}
+  .passage,.reference-list li {break-inside:avoid}
+  .display{overflow:visible}.passage img{max-width:390px}
+}
+
+/* A deliberately separate composer. An email draft is never built from the whole notebook. */
+#composer {background:var(--paper);color:var(--ink);width:min(94vw,540px);padding:24px 27px 25px;border:1px solid var(--rule);border-radius:14px;max-height:90dvh}
+#composer::backdrop {background:#0b25275c}
+#composer h2,#notebook h2 {font:normal 32px/1.2 var(--serif);letter-spacing:-.03em}
+#composer p {font:14px/1.5 var(--sans);color:var(--soft);margin-top:12px}
+#composer .row {gap:15px}
+.dialog-close {flex:none}
+.mail-context {padding:12px 15px;border-left:2px solid var(--teal);background:var(--mint);margin:18px 0}
+.mail-context span {font:12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--pine)}
+.mail-context h3 {margin-top:3px;font:normal 21px/1.27 var(--serif)}
+.email-label label {font-size:15px;font-weight:600}
+.email-label button {font-size:13px}
+#message {width:100%;margin-top:8px;display:block;resize:vertical;min-height:110px;border:1px solid #91aaa1;background:#fff;color:var(--ink);border-radius:6px;padding:12px;font:16px/1.5 var(--sans)}
+#composer .dialog-footer {gap:16px;justify-content:space-between;margin:21px 0 0;flex-wrap:wrap}
+#composer .fallback {font-size:12px}
+#open-email[aria-disabled=true] {opacity:.52;cursor:default}
+#compose {width:100%;color:var(--teal);margin:0 0 15px;font-weight:500;min-height:36px;padding:7px 10px;border-color:#aac5be}
+#passage-location:hover,#passage-location.offscreen {text-decoration:underline;text-underline-offset:3px}
+#passage-location.offscreen:before {content:"↥ ";font-size:15px}
+#paper-title {text-wrap:balance}
+.passage.text p em:first-child {margin-right:.16em}
+@media(max-width:600px){
+  #composer,#notebook {padding:19px}
+  #composer h2,#notebook h2 {font-size:28px}
+  #composer .dialog-footer {gap:10px}
+  #composer .dialog-footer .link,#composer .dialog-footer .solid {font-size:13px;gap:6px}
+  #composer .dialog-footer .solid{padding-inline:10px}
+  #composer .email-label{flex-wrap:wrap;gap:7px}
+}
+@media print{#composer{display:none!important}}

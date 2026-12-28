@@ -1,0 +1,211 @@
+\documentclass[aps,prl,twocolumn,floatfix,10pt,superscriptaddress,nolongbibliography,nofootinbib]{revtex4-2}
+\usepackage{amsmath,amssymb,graphicx,bm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdfauthor={Jan Vorel},pdftitle={A Sharp Lower Bound on Interior Gravity from a Star's Tidal Deformability}}
+\urlstyle{same}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\LimT}{L_{*,\ell}}
+\newcommand{\LimQ}{L_{*,2}}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+
+\title{A Sharp Lower Bound on Interior Gravity from a Star's Tidal Deformability}
+\author{Jan Vorel}
+\email{jan.vorel@evolvion.com}
+\noaffiliation
+\date{26 December 2026}
+
+\begin{abstract}
+How weak can gravity be everywhere in a star of given tidal deformability? For a static, spherical perfect fluid in general relativity we bound the largest fractional change in clock rate per fractional change in areal radius. For any cap $G$ on this slope, $0<G\le2$, we find the sharp lower limit on each electric tidal response. In particular, a dimensionless quadrupolar deformability at or below $2.4002094496$ requires a circular light orbit inside the fluid. The proof uses a radial coordinate in which the density drops out of both the geometric and tidal equations. Every fluid layer below the limiting field contributes with the same sign. Applied to the two tides in a binary, the result gives a lower limit on the stronger interior field without a common equation of state.
+\end{abstract}
+\maketitle
+
+Outside a spherical star the rate of a clock depends only on the mass and the distance from the center. Inside, the change in clock rate with radius depends on the enclosed mass and the local pressure. The largest change in clock rate between neighboring spheres can occur well inside the star.
+
+Can we put a lower limit on that change without sending a clock inside? Suppose a tide raises a very small bulge. One might try to account for the small response by putting most of the mass in a compact core and very little in an extended envelope. This can hide the core from a measurement of surface compactness. It has a cost. Somewhere inside, gravity must be strong enough to hold the core together. We find the least strength consistent with the tide.
+
+Write the static line element in areal radius as
+$\dd s^2=-\zeta^2\dd t^2+\dd r^2/f+r^2\dd\Omega^2$,
+where $f=1-2m/r$ and the lapse $\zeta$ is the rate of a static clock relative to infinity. In geometrized units the hydrostatic equations~\cite{Tolman,TOV} give
+\begin{equation}
+ g=\frac{\dd\ln\zeta}{\dd\ln r}
+   =\frac{m+4\pi r^3p}{r-2m},\qquad
+ g_{\rm max}=\max_{0\le r\le R}g(r).
+ \label{eq:g}
+\end{equation}
+Thus two nearby clocks separated by one percent in radius differ in rate by $g$ percent to first order. Here radius means circumference divided by $2\pi$. A static observer measures proper acceleration $\sqrt f\,g/r$. The dimensionless $g$ compares clocks without introducing a unit of length. It vanishes at a regular center. Its surface value is $C/(1-2C)$, with $C=M/R$.
+
+\emph{The bound.---}Consider a regular, static, spherical, isotropic perfect fluid in four-dimensional general relativity with nonnegative density, positive pressure inside, a free surface and a Schwarzschild exterior. We use the regular central solution and equilibrium matching across density steps, including finite surface density~\cite{SM}. There are no horizons or material shells. Use the static electric deformability $\Lambda_\ell=2k_\ell/[(2\ell-1)!!\,C^{2\ell+1}]$ in the usual normalization~\cite{Hinderer2008,DamourNagar2009}. For each integer $\ell\ge2$ and $0<G\le2$ we obtain
+\begin{equation}
+ \boxed{\quad g_{\rm max}\le G\quad\Longrightarrow\quad
+                     \Lambda_\ell>\LimT(G).\quad}
+ \label{eq:theorem}
+\end{equation}
+The positive function $\LimT$ decreases strictly. No regular star attains it. It remains the infimum even for $g_{\rm max}<G$. The bound assumes no density ordering, sound speed limit or radial stability. Sharpness holds also with subluminal sound speed for $G\le1$. Sharpness among radially stable stars is open.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/boundary.pdf}
+\caption{At fixed $\Lambda=\Lambda_2$, read horizontally to the curve. The actual peak must lie to its right. The labels round the boundary down. A light orbit requires a peak on or to the right of the dashed line at one. The points sample 146 tabulated equations of state.}
+\label{fig:boundary}
+\end{figure}
+
+For example, $\Lambda_2\le 25.97$ forces $g_{\rm max}>1/2$ (Fig.~\ref{fig:boundary}). A more striking threshold is
+\begin{equation}
+  \Lambda_2\le\LimQ(1)=2.4002094496\ldots
+  \quad\Longrightarrow\quad g_{\rm max}>1 .
+  \label{eq:light}
+\end{equation}
+The optical circumference $2\pi r/\zeta$ then decreases somewhere. It increases near the center, so it must have a stationary point, a circular null orbit. If $R>3M$, it increases again at the surface and there must be at least two distinct interior orbits. This argument uses a strict excursion above one. A stationary point by itself need not imply such an excursion~\cite{Karlovini,Cunha2017,Hod2018}.
+
+Bounds on tides from the mass, a maximum mass or a causal equation of state address different questions~\cite{Zhao,Russo}. Here the unknown is the largest local field, and pressure enters it directly. One can use the tide even if the radius is unknown. If the radius is known, one can ask whether gravity must be stronger inside than it is at the surface.
+
+\emph{Why use a local slope?---}The cap $g\le G$ has an equivalent formulation in terms of any two clocks,
+\begin{equation}
+ \frac{\zeta(r_1)}{\zeta(r_2)}\ge
+ \left(\frac{r_1}{r_2}\right)^G,\qquad 0<r_1<r_2\le R .
+ \label{eq:clocks}
+\end{equation}
+The comparison must hold for every pair of radii. Comparing each clock only with one at the surface bounds an average over the intervening layers. A sufficiently extended, tenuous atmosphere can dilute this average while changing the core's tide arbitrarily little~\cite{SM}.
+
+\emph{Two cancellations.---}Put $D=\dd/\dd\ln r$, $u=m/r$, $P=4\pi r^2p$, $E=4\pi r^2\ep$, $s=u+P$ and $\LL=(\ell-1)(\ell+2)$. The usual static metric perturbation $H$ contains the derivative of the equation of state in its field equation. The logarithmic slope of a different amplitude removes it. Set
+\begin{align}
+ W&=\frac{r\zeta\sqrt f}{s}H,\nonumber\\
+ Y&=D\ln W=D\ln H-\frac{E+3P}{s}+2+2g.
+ \label{eq:Y}
+\end{align}
+At an outward density step the change in $D\ln H$ is $[E]/s$~\cite{Postnikov,Takatsy2020}. It cancels the change in the second term, even at the surface. The regular solution starts at $Y=\ell-1$ and remains positive~\cite{SM}.
+
+Now multiply the spatial metric by $\zeta^2$. Its new areal radius $\rho=r\zeta$ increases even across a light orbit. The radial coefficient $h$ and squared clock gradient $x$ are
+\begin{equation}
+ h=\frac{1}{f(1+g)^2},\qquad
+ x=\left(\frac{\dd\ln\zeta}{\dd\ln\rho}\right)^2
+   =\left(\frac{g}{1+g}\right)^2 .
+\end{equation}
+Why does density drop out? Write $g^{(3)}_{ij}$ for the original spatial metric and $\psi_i=\partial_i\ln\zeta$. For any static perfect fluid the Ricci tensor of the rescaled metric obeys $\widehat R_{ij}=2\psi_i\psi_j-16\pi p\,g^{(3)}_{ij}$~\cite{BeigKaradi}. The radial and angular components in an orthonormal frame differ only by the clock term~\cite{SM}. Write a dot for $\dd/\dd\ln\rho$. The tidal flux
+$U=xh^{-3/2}\dot W/W=s^2Y/\sqrt f$
+then gives two equations with the same driving variable,
+\begin{align}
+ \dot h&=2h(h+2x-1),\nonumber\\
+ \dot U&=F(h,x,U)=\frac{\LL x}{\sqrt h}+U-\frac{h^{3/2}U^2}{x}.
+ \label{eq:pair}
+\end{align}
+Both rates increase with $x$ at fixed $h,U$. The cap on $g$ and nonnegative pressure restrict $x$ through $1-h-x=2Ph$,
+\begin{equation}
+ 0<x\le z(h)=\min\{a,1-h\},\qquad
+ a=\left(\frac{G}{1+G}\right)^2 .
+ \label{eq:control}
+\end{equation}
+This holds off the center. At the surface $h_R\ge h_s=1-a$. Everywhere $h>h_0=1-2a>0$, since $\dot h\le2h(h-h_0)$ precludes reaching the surface from $h\le h_0$.
+
+\emph{What makes the tide smallest?---}Use the largest allowed $x$ at each $h$. This prescription gives a constant clock slope $g=G$ until $h_s$ and vacuum thereafter. Along this reference, $h$ increases from $h_0$ to one. Write its flux as $B(h)$, so
+\begin{equation}
+ 2h(h+2z-1)B'=F(h,z,B).
+ \label{eq:ref}
+\end{equation}
+The positive zero $N$ of the right side is
+\begin{equation}
+ N(h)=\frac{z(h)}{2h^{3/2}}\left(1+\sqrt{1+4\LL h}\right).
+\end{equation}
+The factor $z$ is nonincreasing and the factor multiplying it falls strictly. Start at $B=N$ just to the right of $h_0$. At contact $B'=0$ while $N$ falls, so $B$ stays above $N$ and decreases. Sending the starting point to $h_0$ gives the unique continuous branch with $B(h_0)=N(h_0)$~\cite{SM}.
+
+The reference uses all the permitted gravity until that would require negative pressure. It then continues in vacuum. Why does that minimize the tide? Both rates increase with $x$, so neither rate alone settles the question.
+
+A real star may pass through the same $h$ more than once. We follow the difference $\Delta=B(h)-U$ along the star itself. Subtracting Eqs.~(\ref{eq:pair}) and (\ref{eq:ref}) gives the exact identity
+\begin{align}
+ \dot\Delta={}&\left(1-\frac{h^{3/2}(B+U)}{x}\right)\Delta\nonumber\\
+ &+(z-x)\left(\frac{\LL}{\sqrt h}
+          +\frac{h^{3/2}B^2}{xz}-4hB'\right).
+ \label{eq:gap}
+\end{align}
+The second line is nonnegative. It is strictly positive off the center wherever the pressure is positive and the local clock slope is below $G$. An integrating factor removes the first line. Thus a gap created in one layer cannot be canceled by the arrangement of matter in another. Close to the regular center $U=O(r^4)$ whereas $N$ is of order $r^2$ for positive central pressure. The gap starts positive and stays positive up to the surface.
+
+\emph{Reading out the tide.---}Let $H_g,H_d$ be the growing and decaying Schwarzschild solutions normalized to unit leading powers of $r/M$. Their projected slopes obey $Y_d<0<Y_g$. Matching $H$ and its vacuum-side derivative after the surface step fixes the ratio of decaying to growing amplitudes. Dividing by $(2\ell-1)!!$ gives
+\begin{equation}
+ \Lambda_\ell=\frac{H_g}{(2\ell-1)!!\,H_d}
+                 \frac{Y_g-Y}{Y-Y_d}.
+ \label{eq:match}
+\end{equation}
+At a given surface, increasing $U$ increases $Y$ and decreases the tide. From $h_s$ to $h_R$ the reference propagates in vacuum. Its amplitude ratio is constant. We may therefore evaluate its response at $h_s$ even when the real star ends farther out. This defines $\LimT(G)$ and proves the strict inequality. Comparing two references by Eq.~(\ref{eq:gap}) gives strict decrease with $G$. The pure growing vacuum field lies above the reference in flux, which makes the threshold positive~\cite{SM}.
+
+\emph{What each shell contributes.---}Equation~(\ref{eq:gap}) gives more than an ordering. Write it as $\dot\Delta=-\gamma\Delta+S$, with $S$ the second line. Since $B>N$ and $z\ge x$,
+\begin{equation}
+ \gamma=\frac{h^{3/2}(B+U)}{x}-1
+    >\frac{\sqrt{1+4\LL h_0}-1}{2}>0 .
+\end{equation}
+Even the part proportional to the gap has a fixed sign. It damps a gap already present. Write $\tau=\ln(\rho/\rho_R)$ and $K(\tau)=\exp[-\int_\tau^0\gamma(v)\,\dd v]$. The gap is bounded at the center, where $K$ vanishes. Hence
+\begin{equation}
+ \Lambda_\ell-\LimT(G)
+  =\mathcal A_R \int_{-\infty}^0 K(\tau)\,S(\tau)\,\dd\tau .
+ \label{eq:shell}
+\end{equation}
+Here $\mathcal A_R>0$ is the magnitude of the secant slope of Eq.~(\ref{eq:match}) as a function of $U$, evaluated between the star and the reference at the surface. The source contains the factor
+\begin{equation}
+ z-x=\min\{a-x,2Ph\}.
+\end{equation}
+A layer of very low pressure can therefore matter little even when its gravity is far below the allowed maximum. In vacuum the source vanishes exactly. The weights depend on the star. Equation~(\ref{eq:shell}) accounts for its excess deformability without assigning an independent observable to each shell.
+
+\emph{Why the limit is sharp.---}A constant nonzero $g$ cannot extend to a regular center. Give the star a small regular core instead. With $R=1$ take the lapse prescription~\cite{Lake2003}
+\begin{equation}
+ \zeta\ \propto\ (\delta+r^2)^{G/2},\qquad
+ g=\frac{G r^2}{\delta+r^2},\qquad \delta>0 .
+ \label{eq:family}
+\end{equation}
+The isotropic pressure equation determines $f$. Every member is regular and has $g<G$. As $\delta$ tends to zero the geometry converges on each fixed annulus to that of the constant slope. The central tidal slopes need not converge. The ratio of the two fluxes obeys a damped equation. A discrepancy at $r_0$ contributes at most a constant times $r_0^\beta$ at the surface, in the limit $\delta\to0$, with $\beta>0$ independent of $r_0$. Sending $r_0$ to zero proves convergence of the tide~\cite{SM}.
+
+Why stop at $G=2$? Near the singular center of the limiting solution, $E\to G(2-G)/[2(1+2G-G^2)]$. Increasing $G$ just beyond two would require negative density there. For $G=1$ the regular sequence is the Tolman IV family~\cite{Tolman,Postnikov}. The limiting geometry has stationary optical circumference at every positive radius~\cite{Karlovini}. The limiting tidal slope is $Y=2h+3\sqrt{2h}$ for $\ell=2$. Matching at $h_s=3/4$ gives
+\begin{align}
+ \LimQ(1)&=\frac{3e}{5(1-de)},\nonumber\\
+ e&=\frac{13}{2}-3\sqrt{\frac32},\quad
+ d=\frac{27\ln3-28}{16}.
+ \label{eq:exact}
+\end{align}
+Here $e$ measures the slope deficit from a pure growing tide. The coefficient $d$ enters the conversion to an amplitude ratio. The limiting geometry is singular. Nearby regular models in this sequence are radially unstable~\cite{SM}.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figures/profiles.pdf}
+\caption{A radially stable fluid model below the tidal threshold. The blue profile crosses $g=1$ near $0.7731R$ and $0.9610R$ although $R>3M$. The gray profiles show Eq.~(\ref{eq:family}) at $G=1$ with $\delta=1/3,1/30,1/300$. They approach the limiting slope from below and serve only to establish sharpness.}
+\label{fig:profiles}
+\end{figure}
+
+\emph{Evaluating the bound.---}A convergent series~\cite{SM} gives the reference slope $Y_*=(1+G)h_s^{3/2}B(h_s)/a$. At compactness $C_*=G/(1+2G)$ quadrupole matching gives
+\begin{align}
+ e&=4+4G-Y_*,\quad
+ d=6\int_0^1\frac{t^2(1-t)^2}{1+2Gt}\,\dd t,\nonumber\\
+ \LimQ(G)&=\frac{(1+2G)^2e}{15G^5(1-de)} .
+ \label{eq:eval}
+\end{align}
+As $G\to0$, $Y_*\to(1+\sqrt{17})/2$ and $d\to1/5$. Thus $G^5\LimQ(G)\to c_{\rm N}=(5\sqrt{17}-19)/12$, the sharp Newtonian lower bound on $\Lambda_{2,\mathrm{N}}(\max_r m/r)^5$~\cite{SM}. In the Newtonian sequence approaching this bound, $m/r$ is constant outside a shrinking uniform core. At $G=1/4$ and $1$, relativity raises the floor by factors of $2.82$ and $17.83$ relative to $c_{\rm N}/G^5$.
+
+\emph{A star with a hidden pair of light orbits.---}The threshold can be crossed by a different, radially stable star. In a common density unit take
+\begin{equation}
+ \ep(p)=\min\{10^{-4}+80p,\,1+1.01p\},\qquad p_c=2.
+\end{equation}
+The density is continuous inside and both sound speeds are subluminal. Direct integration with interval error bounds gives $0.32034<C<0.32035$ and $2.24041<\Lambda_2<2.24042$. A zero-frequency radial perturbation~\cite{Pereira2018} has positive displacement throughout and the surface sign that excludes nonpositive radial eigenvalues~\cite{SM}. This test concerns barotropic radial modes alone.
+
+The tide forces the slope above one. The compactness puts it below one at the surface. Both crossings must therefore lie inside the star (Fig.~\ref{fig:profiles}). The converse fails. At $p_c=1.4$ the same equation of state gives two crossings numerically with $\Lambda_2\simeq3.40$.
+
+\emph{A binary application.---}A binary inspiral constrains the leading adiabatic combination $\widetilde\Lambda=w_1\Lambda^{(1)}+w_2\Lambda^{(2)}$ of two quadrupolar tides. For $q=M_2/M_1\le1$, the positive weights~\cite{Properties} satisfy
+\begin{align}
+ (w_1,w_2)&=\frac{16\big(1+12q,(12+q)q^4\big)}{13(1+q)^5},\nonumber\\
+ w_1+w_2&=1+\frac{(1-q)^2(3+130q+3q^2)}{13(1+q)^4}.
+\end{align}
+Dividing by their sum gives an average. At least one tide is no larger than this average. Consequently
+\begin{equation}
+ \frac{\widetilde\Lambda}{w_1+w_2}\le\LimQ(G)
+ \quad\Longrightarrow\quad
+ \max_i g_{\rm max}^{(i)}>G .
+ \label{eq:binary}
+\end{equation}
+If $q$ is unknown, $\widetilde\Lambda\le\LimQ(G)$ suffices. Neither test identifies the star.
+
+For GW170817, $3{,}715$ of $3{,}952$ low-spin samples in one release and $7{,}392$ of $8{,}078$ in another pass Eq.~(\ref{eq:binary}) at $G=0.21$~\cite{Properties,GWTC1,Samples,Catalog}. These are two analyses of the same event. They use waveform models and priors on the component tides, and we identify their fitted tides with those of isolated static stars. These fractions count draws passing a sufficient test. They do not measure an interior field directly. At $G=1/4$ those fractions fall to $53.5\%$ and $49.4\%$. In the released prior sample for the second analysis the corresponding fractions are $12.6\%$ at $0.21$ and $5.0\%$ at $1/4$. No posterior draw in either set passes the light-orbit test.
+
+\emph{How much has the tide told us?---}For 1,604 models drawn from 146 tabulated equations of state~\cite{LALSuite}, the inverted bound amounts to $78$--$94\%$ of the computed peak, with a median of $86\%$. In 267 models it even exceeds the known surface slope. We applied no stability or causality cut and no population weighting. All 14 models with $g_{\rm max}>1$ have a superluminal segment under the interpolation used~\cite{SM}.
+
+Consider what one more measurement would add. If $M$ and $R$ are known and $\Lambda_2\le\LimQ(C/(1-2C))$, the clock gradient must exceed its surface value \emph{in the interior}, provided the surface value is at most two. This locates the excess without identifying the core composition. A compact core hidden by an extended envelope can escape a surface test. It cannot escape both tests at once when this inequality holds.
+
+\emph{Verification.---}The accompanying appendix gives the derivation, limiting solutions, error bounds and sample selection. Starting from the stellar and tidal equations, Lean~4 checks the strict bound, sharpness at every electric order, the exact light-orbit threshold and the binary test~\cite{Lean4,Mathlib,SM}. Lean also checks the radial sign test. The enclosures for the example and the data analysis are separate calculations.
+
+\bibliography{gravity}
+\end{document}

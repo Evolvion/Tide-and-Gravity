@@ -1,0 +1,8 @@
+# Versions used for the numerical checks and PDF rebuild with Python 3.12.
+# The Lean proof and the default snapshot check use none of these packages.
+h5py==3.14.0
+numpy==2.3.5
+pypdf==6.21.4
+reportlab==4.4.10
+scipy==1.16.3
+sympy==1.14.0

@@ -1,0 +1,4 @@
+# Only needed to regenerate or check the HTML Letter with Python 3.12.
+# The build also calls the Pandoc 3.11 executable.
+pypdfium2==5.13.0
+Pillow==13.0.0

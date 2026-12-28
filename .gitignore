@@ -1,0 +1,48 @@
+# Local environments, editor state and credentials
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*~
+.env
+.env.*
+.venv/
+venv/
+
+# Python and native builds
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.o
+*.so
+*.dylib
+*.exe
+*.log
+/build/
+/dist/
+/node_modules/
+
+# TeX intermediates. Keep the Letter, appendix and figure PDFs.
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+*-blx.bib
+*Notes.bib
+
+# Local copies of external inputs and reviewer exports
+*.whl
+*.h5
+*.hdf5
+*.dat.gz
+/raw/
+/downloads/
+/new-peaks.csv
+Tide-and-Gravity-review-*.md

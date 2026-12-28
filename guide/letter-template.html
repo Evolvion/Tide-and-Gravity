@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" class="reading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="The full Letter by Jan Vorel, with explanations, linked Lean declarations and private review notes.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="citation_title" content="A Sharp Lower Bound on Interior Gravity from a Star's Tidal Deformability">
+  <meta name="citation_author" content="Vorel, Jan">
+  <meta name="citation_publication_date" content="2026/12/26">
+  <meta name="citation_doi" content="10.5281/zenodo.25658866">
+  <meta name="citation_pdf_url" content="https://evolvion.github.io/Tide-and-Gravity/Tide-and-Gravity.pdf">
+  <title>@@TITLE@@ · Jan Vorel</title>
+  <link rel="icon" href="guide/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide/styles.css">
+  <link rel="stylesheet" href="guide/letter.css">
+  <script defer src="guide/actions.js"></script>
+  <script defer src="guide/letter.js"></script>
+</head>
+<body>
+  @@HEADER@@
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.3" width="19" height="15.4" rx="2.4"/><path d="m3.3 6 8.7 7 8.7-7"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M20 14.5a3 3 0 0 1-3 3H9l-5.8 3.4V6.5a3 3 0 0 1 3-3H17a3 3 0 0 1 3 3zM7.5 8.5h8M7.5 12.5h5"/></symbol>
+    <symbol id="chain" viewBox="0 0 24 24"><path d="M10 14 14 10m-3.8-3.8 2.6-2.6a5.4 5.4 0 0 1 7.6 7.6l-2.6 2.6M13.8 17.8l-2.6 2.6a5.4 5.4 0 0 1-7.6-7.6l2.6-2.6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <div class="readbar" id="readbar">
+    <div class="wrap reading-wrap">
+      <label class="section-choice">
+        <span class="sr">Jump to a section</span>
+        <select id="jump" title="Jump to a section">@@OPTIONS@@</select>
+        <svg aria-hidden="true"><use href="#expand"/></svg>
+      </label>
+      <span class="instruct">Select a passage to explore it or email a comment.</span>
+      <div class="note-commands">
+        <button id="review-notes" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#note"/></svg>My notes <span id="note-count">0</span></button>
+        <button class="export" data-export disabled><svg aria-hidden="true"><use href="#download"/></svg>Export</button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><i></i></div>
+  </div>
+  <main class="wrap reading-wrap print-area" id="main" tabindex="-1">
+    <div class="journal">
+      <article id="letter" data-edition="@@EDITION@@" aria-labelledby="paper-title">
+        <header class="title-block" id="top">
+          <div class="eyebrow"><span class="rule"></span>Letter <span>·</span> @@DATE@@</div>
+          <h1 id="paper-title">@@TITLE@@</h1>
+          <div class="byline"><span>@@AUTHOR@@</span><a href="mailto:@@EMAIL@@">@@EMAIL@@</a></div>
+          <p class="narrow-instruct">Select a paragraph, equation or figure to follow the proof, email a comment or make a private note.</p>
+        </header>
+        <noscript><p>Enable JavaScript for explanations and private notes. The complete Letter is below.</p></noscript>
+        @@PASSAGES@@
+        <section class="reference-list" id="references" aria-labelledby="references-title">
+          <h2 id="references-title">References</h2>
+          <ol>@@REFERENCES@@</ol>
+        </section>
+      </article>
+      <aside class="margin" id="margin" aria-label="Review selected passage" hidden>
+        <div class="context-nav">
+          <button type="button" id="passage-location" title="Show the selected passage"></button>
+          <div class="paging">
+            <button type="button" class="prev" id="prev" aria-label="Previous passage" title="Previous passage"><svg><use href="#forward"/></svg></button>
+            <button type="button" id="next" aria-label="Next passage" title="Next passage"><svg><use href="#forward"/></svg></button>
+            <button type="button" class="dismiss" id="dismiss" aria-label="Close passage notes"><svg><use href="#close"/></svg></button>
+          </div>
+        </div>
+        <div id="annotation" aria-live="polite">
+          <h2 id="note-title"></h2>
+          <p id="explain"></p>
+        </div>
+        <div id="connections"></div>
+        <button class="outline send-comment" id="compose" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#mail"/></svg>Email a comment</button>
+        <div class="private">
+          <label for="note-text">Private note</label>
+          <textarea id="note-text" rows="4" placeholder="What would you ask the author?" autocomplete="off" spellcheck="false"></textarea>
+          <div class="save-state" id="save-state" role="status"></div>
+        </div>
+        <div class="margin-tools">
+          <button type="button" class="link" id="copy-place"><svg><use href="#chain"/></svg>Copy link</button>
+          <a class="link" id="pdf-place" rel="noopener" target="_blank" href="Tide-and-Gravity.pdf">PDF <svg><use href="#out"/></svg></a>
+        </div>
+        <details id="original"><summary>Original TeX</summary><pre><code id="src-text"></code></pre></details>
+      </aside>
+    </div>
+    <p class="end-credit">Typeset from the Letter’s source. Explanations in the margin are reading aids. The bibliography includes the titles from the source records. <a class="inline" href="Tide-and-Gravity.pdf">Open the four-page PDF</a>.</p>
+  </main>
+  <dialog id="composer" aria-labelledby="composer-heading">
+    <div class="row"><h2 id="composer-heading">Email a comment</h2><button class="dialog-close" aria-label="Close email draft"><svg><use href="#close"/></svg></button></div>
+    <p class="email-to">To <strong>@@AUTHOR@@</strong> &lt;<span id="recipient">@@EMAIL@@</span>&gt;</p>
+    <div class="mail-context"><span id="email-place"></span><h3 id="email-about"></h3></div>
+    <div class="row email-label"><label for="message">Comment on this passage</label>
+      <button class="link" id="use-note" hidden>Insert this note</button>
+    </div>
+    <textarea id="message" rows="5" autocomplete="off" spellcheck="false" placeholder="Write your comment for @@AUTHOR@@"></textarea>
+    <p id="email-help">Your email app will open a draft with this comment and the passage reference. Review it there and press Send. Private notes stay here unless you insert one.</p>
+    <div class="dialog-footer">
+      <button class="link" id="copy-email"><svg><use href="#copy"/></svg>Copy email</button>
+      <a class="solid" id="open-email" aria-disabled="true" aria-describedby="email-help"><svg><use href="#mail"/></svg>Open email app</a>
+    </div>
+    <p class="fallback" id="email-fallback" role="status">If you use webmail, copy the email and paste it into a new message.</p>
+  </dialog>
+  <dialog id="notebook" aria-labelledby="notebook-heading">
+    <div class="row"><h2 id="notebook-heading">My notes</h2><button class="dialog-close" aria-label="Close notebook"><svg><use href="#close"/></svg></button></div>
+    <p id="storage-explain"></p>
+    <div id="note-list"></div>
+    <div class="dialog-footer"><button class="solid export" data-export><svg><use href="#download"/></svg>Export Markdown</button></div>
+  </dialog>
+  <footer class="wrap reading-wrap">
+    <div><a href="index.html">Tide &amp; Gravity</a><p>@@AUTHOR@@ · @@DATE@@ · <a href="https://doi.org/10.5281/zenodo.25658866" rel="noopener" target="_blank">Zenodo 10.5281/zenodo.25658866</a></p></div>
+    <a class="link" href="https://github.com/Evolvion/Tide-and-Gravity" target="_blank" rel="noopener">GitHub repository <svg><use href="#out"/></svg></a>
+    <a class="link" href="index.html#review/reproduce">Reproduce the results <svg><use href="#forward"/></svg></a>
+  </footer>
+  <script id="commentary" type="application/json">@@JSON@@</script>
+</body>
+</html>

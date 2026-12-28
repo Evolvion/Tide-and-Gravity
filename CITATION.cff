@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "For the scientific result, cite the manuscript. For a computational check, also record the Git commit you used."
+type: software
+title: "Tide and Gravity"
+authors:
+  - family-names: Vorel
+    given-names: Jan
+    email: jan.vorel@evolvion.com
+repository-code: "https://github.com/Evolvion/Tide-and-Gravity"
+preferred-citation:
+  type: unpublished
+  title: "A Sharp Lower Bound on Interior Gravity from a Star’s Tidal Deformability"
+  authors:
+    - family-names: Vorel
+      given-names: Jan
+  year: 2026
+  doi: "10.5281/zenodo.25658866"
+  url: "https://doi.org/10.5281/zenodo.25658866"
+  notes: "Zenodo preprint, 26 December 2026."
